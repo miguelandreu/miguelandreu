@@ -1,75 +1,40 @@
-# React + TypeScript + Vite
+# Miguel Andreu — Personal Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The source code of my personal website. It is a single scrolling page with these sections: Home, Experience, Certifications & courses, Projects and Contact. The site is available in English and Spanish, and it supports light and dark mode.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19 with TypeScript, built with Vite.
+- One Cloudflare Worker (`worker/index.ts`) that serves the static build. It currently returns 404 for every request, because the site is static.
+- Deployment configuration lives in `wrangler.jsonc` (Worker name `miguel-andreu`).
 
-## React Compiler
+## Commands
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- `npm run dev`: start the Vite dev server with hot reload. The Worker runs alongside it.
+- `npm run build`: type-check all TypeScript projects (`tsc -b`), then build with Vite.
+- `npm run lint`: run ESLint over the repository.
+- `npm run preview`: build and serve the production build locally.
+- `npm run deploy`: build and deploy to Cloudflare with `wrangler deploy`.
+- `npm run cf-typegen`: regenerate `worker-configuration.d.ts` after changing bindings or variables in `wrangler.jsonc`.
 
-## Expanding the ESLint configuration
+There is no test framework configured in this project.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Where content lives
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Page content (experience, education, certifications, projects, social links, profile) is in typed data files in `src/data/`. Translatable fields use the `Localized<T>` type, so every text needs both `en` and `es` values. A missing translation fails the build.
+- UI strings (navigation, headings, button labels) are in `src/i18n/strings.ts`.
+- Section order and anchor ids are set in `src/data/sections.ts`.
+- Images such as company logos go in `public/logos/`, and certification badges go in `public/badges/`. Reference them by path from the data files.
+- The English title and description in `index.html` are used by crawlers. Keep them in sync with `src/data/profile.ts`.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## TypeScript projects
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+`tsconfig.json` references three projects:
 
-```
+- `tsconfig.app.json`: the React frontend in `src/`.
+- `tsconfig.node.json`: the Vite configuration.
+- `tsconfig.worker.json`: the Worker in `worker/`. Worker code must not use DOM types.
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Deployment
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+Pushes to `main` are deployed automatically to Cloudflare through its GitHub integration, as described in the project guidelines. `npm run deploy` can be used to deploy manually. Make sure `npm run lint` and `npm run build` pass before pushing.
