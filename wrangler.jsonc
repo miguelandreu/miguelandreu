@@ -14,6 +14,14 @@
 		"enabled": true
 	},
 	"upload_source_maps": true,
+	/**
+	 * Previews
+	 * Required by the Cloudflare build: `npx wrangler preview` fails with
+	 * "Your Wrangler configuration is missing a `previews` block" without it.
+	 * The block can stay empty; assets, compatibility settings and placement
+	 * stay at the top level and are not repeated here.
+	 * https://developers.cloudflare.com/workers/previews/configuration/#wrangler-configuration-file
+	 */
 	"previews": {}
 	/**
 	 * Smart Placement
