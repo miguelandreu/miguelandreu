@@ -3,6 +3,17 @@ import type { Project } from './types'
 // Personal projects, most recent first.
 export const projects: Project[] = [
   {
+    id: 'harness',
+    title: 'Agent Harness',
+    summary: {
+      en: 'An agent harness that plans changes from GitHub issues, gets owner approval, then implements them in this repo.',
+      es: 'Un arnés de agentes que planifica cambios a partir de issues de GitHub, obtiene la aprobación del propietario y luego los implementa en este repositorio.',
+    },
+    year: 2026,
+    tech: ['Claude Agent SDK', 'Python', 'GitHub Actions'],
+    links: {},
+  },
+  {
     id: 'kids_planner',
     title: 'Weekend Kids Activities Planner',
     summary: {
