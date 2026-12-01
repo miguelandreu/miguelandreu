@@ -15,7 +15,14 @@ export interface UiStrings {
     certifications: string
     viewCredential: string
   }
-  projects: { title: string; code: string; live: string }
+  projects: {
+    title: string
+    code: string
+    live: string
+    carousel: string
+    previous: string
+    next: string
+  }
   present: string
   technologies: string
   social: Record<SocialId, string>
@@ -41,7 +48,14 @@ export const strings: Localized<UiStrings> = {
       certifications: 'Certifications',
       viewCredential: 'View credential',
     },
-    projects: { title: 'Personal projects', code: 'Code', live: 'Live site' },
+    projects: {
+      title: 'Personal projects',
+      code: 'Code',
+      live: 'Live site',
+      carousel: 'Personal projects carousel',
+      previous: 'Previous projects',
+      next: 'Next projects',
+    },
     present: 'Present',
     technologies: 'Technologies',
     social: { email: 'Email', github: 'GitHub', linkedin: 'LinkedIn' },
@@ -65,7 +79,14 @@ export const strings: Localized<UiStrings> = {
       certifications: 'Certificaciones',
       viewCredential: 'Ver credencial',
     },
-    projects: { title: 'Proyectos personales', code: 'Código', live: 'Ver web' },
+    projects: {
+      title: 'Proyectos personales',
+      code: 'Código',
+      live: 'Ver web',
+      carousel: 'Carrusel de proyectos personales',
+      previous: 'Proyectos anteriores',
+      next: 'Proyectos siguientes',
+    },
     present: 'Actualidad',
     technologies: 'Tecnologías',
     social: { email: 'Correo', github: 'GitHub', linkedin: 'LinkedIn' },
